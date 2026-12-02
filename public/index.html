@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review service traffic and errors across the October usage snapshot.">
+  <title>Service operations | Usage dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="shell brand">Service operations</div></header>
+  <main class="shell">
+    <h1>Usage dashboard</h1>
+    <p id="period" class="muted"></p>
+    <form id="filters" aria-label="Filter usage" hidden>
+      <label>Service<select name="service" id="service"><option value="all">All services</option></select></label>
+      <label>From<input type="date" name="from" required></label>
+      <label>To<input type="date" name="to" required></label>
+      <button type="submit">Apply filters</button>
+    </form>
+    <p id="status" role="status">Loading usage…</p>
+    <div id="results" hidden>
+      <section class="alert" id="alert" aria-labelledby="alert-title" hidden>
+        <div><h2 id="alert-title">Largest increase in error rate</h2><p id="alert-text"></p></div>
+        <button id="inspect" type="button">View service</button>
+      </section>
+      <section class="metrics" aria-label="Usage totals">
+        <div class="card"><h2>Requests</h2><strong id="requests"></strong></div>
+        <div class="card"><h2>Failed requests</h2><strong id="errors"></strong></div>
+        <div class="card"><h2>Error rate</h2><strong id="rate"></strong></div>
+      </section>
+      <section class="card trend" aria-labelledby="trend-title">
+        <h2 id="trend-title">Daily error rate</h2>
+        <p class="muted">Incomplete days are omitted from the chart. Totals include all available observations.</p>
+        <canvas id="chart" aria-hidden="true"></canvas>
+        <details><summary>Daily data table</summary>
+          <div class="table-wrap"><table aria-label="Daily usage"><thead><tr><th scope="col">Date</th><th scope="col">Requests</th><th scope="col">Failed requests</th><th scope="col">Error rate</th><th scope="col">Services reported</th></tr></thead><tbody id="daily"></tbody></table></div>
+        </details>
+      </section>
+      <p class="muted" id="quality"></p>
+    </div>
+  </main>
+</body>
+</html>
